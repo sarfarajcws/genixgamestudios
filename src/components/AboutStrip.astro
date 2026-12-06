@@ -1,0 +1,38 @@
+---
+import { ArrowRight, Gamepad2, Layers, CodeXml } from '@lucide/astro';
+import site from '../data/site.json';
+
+const features = [
+  { icon: Gamepad2, title: 'Original Games', text: 'Unique ideas and creative worlds.' },
+  { icon: Layers, title: 'Indie & Independent', text: 'Built with passion, full creative freedom.' },
+  { icon: CodeXml, title: 'Game Development', text: 'From concept to playable experience.' },
+];
+---
+
+<section aria-labelledby="about-title" class="card rounded-2xl p-5 md:p-8 lg:grid lg:grid-cols-[200px_minmax(0,1fr)_auto] lg:items-center lg:rounded-none lg:border-0 lg:bg-transparent lg:p-0">
+  <div class="contents max-lg:grid max-lg:grid-cols-[auto_minmax(0,1fr)] max-lg:items-center max-lg:gap-4 sm:max-lg:gap-7">
+    <div class="lg:flex lg:h-[72px] lg:items-center lg:border-r lg:border-line lg:pl-[43px]">
+      <img src={site.logos.mark} alt="" width="82" height="59" loading="lazy" class="w-14 min-[390px]:w-[70px] lg:w-[82px]" />
+    </div>
+    <div class="lg:pl-[52px]">
+      <h2 id="about-title" class="text-xl leading-tight font-bold lg:text-[23px]">About Genix Game Studios</h2>
+      <p class="mt-2 max-w-[540px] text-sm leading-relaxed text-soft lg:mt-1 lg:text-[15px] lg:leading-[21px]">{site.about}</p>
+    </div>
+  </div>
+
+  <ul class="mt-5 space-y-4 border-t border-line pt-5 sm:max-lg:grid sm:max-lg:grid-cols-3 sm:max-lg:gap-4 sm:max-lg:space-y-0 lg:hidden">
+    {features.map(({ icon: Icon, title, text }) => (
+      <li class="flex items-center gap-4 sm:flex-col sm:items-start sm:gap-3">
+        <span class="grid size-12 shrink-0 place-items-center rounded-xl bg-menu-active text-accent"><Icon size={24} aria-hidden="true" /></span>
+        <div>
+          <h3 class="text-[15px] font-bold">{title}</h3>
+          <p class="text-[13px] text-muted">{text}</p>
+        </div>
+      </li>
+    ))}
+  </ul>
+
+  <a href="/about/" class="btn btn-outline mt-5 w-full sm:w-auto lg:mt-0 lg:min-w-[153px]">
+    Learn More<span class="sr-only"> about the studio</span><ArrowRight size={16} aria-hidden="true" />
+  </a>
+</section>

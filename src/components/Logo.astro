@@ -1,0 +1,19 @@
+---
+// All logo paths come from src/data/site.json — change them there, never here.
+import site from '../data/site.json';
+const { variant = 'header' } = Astro.props;
+const { headerDesktop, headerMobile, footer } = site.logos;
+---
+
+{
+  ['dark', 'light'].map((theme) =>
+    variant === 'footer' ? (
+      <img src={footer[theme]} alt={site.name} width={footer.width} height={footer.height} loading="lazy" class={`theme-${theme}-only h-auto w-56`} />
+    ) : (
+      <picture class={`theme-${theme}-only`}>
+        <source media="(min-width: 1024px)" srcset={headerDesktop[theme]} />
+        <img src={headerMobile[theme]} alt={site.name} width={headerMobile.width} height={headerMobile.height} class="h-[30px] w-auto min-[360px]:h-[34px] lg:h-10" />
+      </picture>
+    ),
+  )
+}

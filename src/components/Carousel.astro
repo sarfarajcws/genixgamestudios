@@ -1,0 +1,37 @@
+---
+import { ChevronLeft, ChevronRight } from '@lucide/astro';
+const { images, title } = Astro.props;
+const many = images.length > 1;
+const arrow = 'js-only absolute top-1/2 z-10 grid size-11 -translate-y-1/2 place-items-center rounded-full bg-[#0b0d14]/85 text-white transition hover:bg-brand disabled:pointer-events-none disabled:opacity-0';
+---
+
+<div data-carousel class="min-w-0" role="region" aria-roledescription="carousel" aria-label={`${title} screenshots`}>
+  <div class="relative">
+    <ul data-track tabindex="0" aria-label="Screenshots, use arrow keys to browse" class="no-scrollbar flex snap-x snap-mandatory overflow-x-auto rounded-xl">
+      {images.map((src, i) => (
+        <li class="w-full shrink-0 snap-start" aria-roledescription="slide" aria-label={`${i + 1} of ${images.length}`}>
+          <img src={src} alt={`${title} screenshot ${i + 1}`} width="1280" height="576" loading="lazy" decoding="async" class="aspect-[8/3] w-full object-cover object-[center_75%] lg:aspect-auto lg:h-[195px]" />
+        </li>
+      ))}
+    </ul>
+    {many && (
+      <>
+        <button type="button" data-prev class={`${arrow} left-2`} aria-label="Previous screenshot" disabled><ChevronLeft size={22} aria-hidden="true" /></button>
+        <button type="button" data-next class={`${arrow} right-2`} aria-label="Next screenshot"><ChevronRight size={22} aria-hidden="true" /></button>
+      </>
+    )}
+  </div>
+  {many && (
+    <div class="js-only mt-1.5 flex justify-center">
+      {images.map((_, i) => (
+        <button type="button" data-dot class="group grid h-7 w-6 place-items-center" aria-label={`Show screenshot ${i + 1}`} aria-current={i === 0 ? 'true' : 'false'}>
+          <span class="size-2.5 rounded-full bg-line-strong transition-colors group-aria-[current=true]:bg-brand lg:size-2" />
+        </button>
+      ))}
+    </div>
+  )}
+</div>
+
+<script>
+  import '../scripts/carousel.js';
+</script>

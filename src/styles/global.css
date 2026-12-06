@@ -1,0 +1,120 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/figtree';
+
+/* ---------- Design tokens ---------- */
+:root {
+  color-scheme: dark;
+  --bg: #0b0d14;
+  --surface: #151823;
+  --surface-2: #232736;
+  --line: #272b3a;
+  --line-strong: #4a4f63;
+  --text: #ffffff;
+  --text-soft: #d6d8e3;
+  --muted: #a4a8ba;
+  --accent-text: #a66bff;
+  --eyebrow: #b7a5e8;
+  --menu-active: #2c1b5c;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+  --bg: #f6f6f9;
+  --surface: #ffffff;
+  --surface-2: #ececf3;
+  --line: #e1e1ea;
+  --line-strong: #b9bac9;
+  --text: #12131c;
+  --text-soft: #33364a;
+  --muted: #5b5f73;
+  --accent-text: #7425e6;
+  --eyebrow: #6b3fc4;
+  --menu-active: #eee3ff;
+}
+
+@theme {
+  --font-sans: 'Figtree Variable', ui-sans-serif, system-ui, sans-serif;
+  --color-brand: #8b3dff;
+  --color-brand-2: #b66bff;
+  --color-brand-dark: #7629eb;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ink: var(--text);
+  --color-soft: var(--text-soft);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent-text);
+  --color-eyebrow: var(--eyebrow);
+  --color-menu-active: var(--menu-active);
+}
+
+@layer base {
+  html { background: var(--bg); scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body { @apply bg-bg font-sans text-ink antialiased; overflow-x: clip; }
+  h1, h2, h3 { text-wrap: balance; }
+  :focus-visible { outline: 2px solid var(--color-brand-2); outline-offset: 3px; }
+  [hidden] { display: none !important; }
+  button, select, summary { cursor: pointer; }
+  html:not(.js) .js-only { display: none !important; }
+}
+
+@layer components {
+  .container-x {
+    width: 100%;
+    max-width: 1280px;
+    margin-inline: auto;
+    padding-left: max(1rem, env(safe-area-inset-left));
+    padding-right: max(1rem, env(safe-area-inset-right));
+  }
+  @media (min-width: 360px) {
+    .container-x {
+      padding-left: max(1.5rem, env(safe-area-inset-left));
+      padding-right: max(1.5rem, env(safe-area-inset-right));
+    }
+  }
+
+  .btn {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-transparent px-5 text-sm font-semibold transition duration-200 lg:min-h-[41px];
+  }
+  .btn-primary { @apply bg-brand text-white hover:-translate-y-0.5 hover:bg-brand-dark; }
+  .btn-outline { @apply border-line-strong text-ink hover:-translate-y-0.5 hover:border-brand-2; }
+
+  .card { @apply rounded-xl border border-line bg-surface; }
+  .card-hover { @apply transition duration-200 hover:-translate-y-1 hover:border-brand/60; }
+
+  .chip { @apply inline-flex items-center gap-1.5 rounded-full bg-surface-2 px-3 py-1.5 text-[13px] leading-none font-medium text-soft lg:py-[5px]; }
+  .eyebrow { @apply text-sm font-semibold tracking-[0.04em] uppercase; }
+  .icon-btn {
+    @apply grid size-11 shrink-0 place-items-center rounded-lg text-ink transition-colors hover:bg-surface-2;
+  }
+  .page-title { @apply text-[clamp(2rem,6vw,2.75rem)] leading-[1.1] font-bold tracking-tight; }
+  .section-title { @apply text-[1.4rem] font-bold tracking-tight lg:text-[23px]; }
+}
+
+/* ---------- Theme-dependent images ---------- */
+.theme-light-only { display: none !important; }
+:root[data-theme='light'] .theme-light-only { display: block !important; }
+:root[data-theme='light'] .theme-dark-only { display: none !important; }
+
+/* ---------- Hero artwork fade ---------- */
+.hero-art { mask-image: linear-gradient(to bottom, #000 62%, transparent); }
+@media (min-width: 1024px) {
+  .hero-art {
+    left: max(30%, calc(50% - 338px));
+    mask-image: linear-gradient(to right, transparent, #000 28%), linear-gradient(to bottom, #000 70%, transparent);
+    mask-composite: intersect;
+  }
+}
+
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}

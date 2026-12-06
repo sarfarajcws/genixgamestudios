@@ -1,0 +1,67 @@
+---
+import { Menu, X, House, Gamepad2, Users, Mail } from '@lucide/astro';
+import Logo from './Logo.astro';
+import ThemeToggle from './ThemeToggle.astro';
+import { NAV, isActive } from '../utils/nav.js';
+import site from '../data/site.json';
+
+const icons = { home: House, games: Gamepad2, about: Users, contact: Mail };
+const { pathname } = Astro.url;
+---
+
+<header class="sticky top-0 z-40 border-b border-line bg-bg/95 pt-[env(safe-area-inset-top)] backdrop-blur-sm">
+  <div class="container-x flex h-[68px] items-center justify-between gap-2 lg:grid lg:h-[71px] lg:grid-cols-[1fr_auto_1fr]">
+    <a href="/" class="justify-self-start py-1" aria-label={`${site.name} home`}><Logo /></a>
+
+    <nav aria-label="Main" class="hidden lg:block">
+      <ul class="flex gap-6">
+        {NAV.map((item) => (
+          <li>
+            <a
+              href={item.href}
+              aria-current={isActive(item.href, pathname) ? 'page' : undefined}
+              class="relative block px-[15px] py-3 text-base font-medium text-soft transition-colors after:absolute after:inset-x-[15px] after:bottom-1 after:h-0.5 after:origin-left after:scale-x-0 after:rounded after:bg-brand after:transition-transform hover:text-ink hover:after:scale-x-100 aria-[current=page]:text-ink aria-[current=page]:after:scale-x-100"
+            >
+              {item.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="flex items-center gap-2 justify-self-end min-[360px]:gap-3">
+      <ThemeToggle />
+      <button type="button" data-menu-button class="js-only icon-btn -mr-2 lg:hidden" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+        <span data-menu-open><Menu size={28} aria-hidden="true" /></span>
+        <span data-menu-close hidden><X size={28} aria-hidden="true" /></span>
+      </button>
+    </div>
+  </div>
+
+  <nav id="mobile-menu" data-menu aria-label="Mobile" hidden class="absolute inset-x-0 top-full max-h-[calc(100dvh-68px)] overflow-y-auto rounded-b-3xl border-b border-line bg-bg shadow-2xl shadow-black/50 lg:hidden">
+    <ul class="container-x space-y-1 py-3">
+      {NAV.map((item) => {
+        const Icon = icons[item.icon];
+        return (
+          <li>
+            <a href={item.href} aria-current={isActive(item.href, pathname) ? 'page' : undefined} class="group flex min-h-[46px] items-center gap-7 rounded-xl border border-transparent px-5 font-semibold transition-colors hover:bg-surface-2 aria-[current=page]:border-brand/30 aria-[current=page]:bg-menu-active">
+              <Icon size={20} class="text-soft group-aria-[current=page]:text-accent" aria-hidden="true" />
+              {item.label}
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+  </nav>
+
+  <!-- Without JavaScript the menu button is hidden, so plain links are offered instead. -->
+  <noscript>
+    <nav aria-label="Mobile" class="container-x flex flex-wrap gap-x-6 pb-3 lg:hidden">
+      {NAV.map((item) => <a href={item.href} class="py-2 font-medium">{item.label}</a>)}
+    </nav>
+  </noscript>
+</header>
+
+<script>
+  import '../scripts/menu.js';
+</script>

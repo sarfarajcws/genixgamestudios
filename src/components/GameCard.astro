@@ -1,0 +1,34 @@
+---
+// Compact card used on the homepage and in "related games".
+import { Download, ArrowRight } from '@lucide/astro';
+const { game } = Astro.props;
+const action = 'relative z-10 grid size-11 shrink-0 place-items-center rounded-lg transition-colors lg:h-8 lg:w-10 bg-surface-2 text-ink hover:bg-brand hover:text-white';
+---
+
+<article class="card card-hover relative flex h-full flex-col overflow-hidden">
+  <div class="relative">
+    <img src={game.cover} alt="" width="960" height="540" loading="lazy" decoding="async" class="aspect-[2.7/1] w-full object-cover object-[center_62%] lg:aspect-[3.37/1]" />
+    {game.isSample && <span class="absolute top-1.5 left-1.5 rounded bg-black/65 px-1.5 py-0.5 text-[10px] font-semibold tracking-wide text-white uppercase">Sample</span>}
+  </div>
+  <div class="flex flex-1 flex-col px-3 pt-3 pb-2 lg:grid lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center lg:gap-x-2 lg:px-5 lg:py-3">
+    <h3 class="text-[15px] leading-tight font-bold sm:text-[17px] lg:col-start-1">
+      <a href={game.url} class="after:absolute after:inset-0">{game.title}</a>
+    </h3>
+    <div class="flex flex-1 flex-col justify-between lg:contents">
+      <p class="self-start pt-1 text-[13px] text-muted lg:col-start-1 lg:pt-0.5 lg:text-[15px]">
+        {game.genre}{game.latestVersion && <> <span class="whitespace-nowrap">· v{game.latestVersion}</span></>}
+      </p>
+      <div class="self-end lg:col-start-2 lg:row-span-2 lg:row-start-1">
+        {game.downloadUrl ? (
+          <a href={game.downloadUrl} rel="noopener" class={action} aria-label={`Download ${game.title} APK${game.fileSize ? ` (${game.fileSize})` : ''}`}>
+            <Download size={18} aria-hidden="true" />
+          </a>
+        ) : (
+          <a href={game.url} class={action} aria-label={`${game.title}: download not available yet, view details`} title="APK coming soon — view details">
+            <ArrowRight size={18} aria-hidden="true" />
+          </a>
+        )}
+      </div>
+    </div>
+  </div>
+</article>

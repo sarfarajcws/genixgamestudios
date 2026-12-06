@@ -1,0 +1,31 @@
+---
+import { Gamepad2, Layers } from '@lucide/astro';
+import Carousel from './Carousel.astro';
+import DownloadButton from './DownloadButton.astro';
+const { game } = Astro.props;
+const slides = game.screenshots.length ? game.screenshots : [game.cover];
+---
+
+<section aria-labelledby="featured-title" class="card grid gap-x-8 rounded-2xl p-5 min-[360px]:p-[26px] md:p-8 lg:grid-cols-[minmax(0,36%)_minmax(0,1fr)] lg:content-center lg:py-[19px] lg:pr-5 lg:pl-[39px] xl:grid-cols-[390px_minmax(0,1fr)]">
+  <div class="lg:col-start-1 lg:row-start-1 lg:self-end lg:pt-1">
+    <p class="eyebrow text-[13px] text-accent">Featured Game{game.isSample && ' · Sample'}</p>
+    <h2 id="featured-title" class="mt-1.5 text-[28px] leading-[1.15] font-bold tracking-tight lg:text-[26px]">
+      <a href={game.url} class="transition-colors hover:text-accent">{game.title}</a>
+    </h2>
+    <p class="mt-2 text-[15px] leading-[1.45] text-soft lg:hidden">{game.shortDescription}</p>
+    <p class="mt-2 hidden max-w-[345px] text-sm leading-[19px] text-soft lg:block">{game.description}</p>
+    <ul class="mt-3 flex flex-wrap gap-2.5" aria-label="Game details">
+      <li class="chip"><Gamepad2 size={15} class="text-accent" aria-hidden="true" />{game.genre}</li>
+      {game.mode && <li class="chip max-sm:hidden"><Layers size={15} aria-hidden="true" />{game.mode}</li>}
+      {game.latestVersion && <li class="chip"><Layers size={15} class="sm:hidden" aria-hidden="true" />v{game.latestVersion}</li>}
+    </ul>
+  </div>
+
+  <div class="mt-4 min-w-0 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mt-0 lg:self-center">
+    <Carousel images={slides} title={game.title} />
+  </div>
+
+  <div class="mt-2 lg:col-start-1 lg:row-start-2 lg:mt-2.5 lg:self-start">
+    <DownloadButton game={game} class="w-full sm:w-auto sm:min-w-[248px]" />
+  </div>
+</section>

@@ -1,0 +1,27 @@
+---
+// trailerUrl may be empty (placeholder), a YouTube link, or a direct https .mp4 / .webm file.
+import { Clapperboard } from '@lucide/astro';
+import { safeUrl } from '../utils/games.js';
+
+const { game } = Astro.props;
+const url = safeUrl(game.trailerUrl);
+const youtube = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([\w-]{11})/)?.[1];
+const video = /\.(mp4|webm)(\?|$)/i.test(url);
+const poster = game.screenshots[0] || game.cover;
+const frame = 'mt-4 aspect-video w-full rounded-xl border border-line';
+---
+
+{youtube ? (
+  <iframe class={frame} src={`https://www.youtube-nocookie.com/embed/${youtube}`} title={`${game.title} gameplay trailer`} loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+) : video ? (
+  <video class={frame} src={url} poster={poster} controls preload="none" playsinline></video>
+) : url ? (
+  <a href={url} target="_blank" rel="noopener noreferrer" class="btn btn-outline mt-4">Watch the trailer</a>
+) : (
+  <div class={`${frame} relative overflow-hidden`}>
+    <img src={poster} alt="" width="1280" height="720" loading="lazy" class="size-full object-cover opacity-40" />
+    <p class="absolute inset-0 grid place-content-center justify-items-center gap-3 bg-black/35 font-semibold text-white">
+      <Clapperboard size={34} aria-hidden="true" />Trailer coming soon
+    </p>
+  </div>
+)}

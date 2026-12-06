@@ -1,0 +1,14 @@
+---
+import { ArrowRight } from '@lucide/astro';
+import site from '../data/site.json';
+import { image } from '../utils/games.js';
+---
+
+<section aria-labelledby="explore-title" class="overflow-hidden rounded-2xl border border-brand/30 bg-[#24103f] text-white">
+  <img src={image(site.images.explore)} alt="" width="960" height="480" loading="lazy" decoding="async" class="aspect-[2.6/1] w-full object-cover md:aspect-[4/1]" />
+  <div class="relative -mt-4 px-6 pb-6">
+    <h2 id="explore-title" class="text-2xl font-bold">Explore Our Games</h2>
+    <p class="mt-1 max-w-[260px] text-[15px] leading-snug text-white/85">Download and play our latest releases now.</p>
+    <a href="/games/" class="btn mt-4 bg-white px-8 text-brand-dark hover:-translate-y-0.5">Browse Games <ArrowRight size={17} aria-hidden="true" /></a>
+  </div>
+</section>

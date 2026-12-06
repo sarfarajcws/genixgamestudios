@@ -1,0 +1,24 @@
+---
+import { ArrowRight } from '@lucide/astro';
+import { RELEASE_STATUSES } from '../utils/games.js';
+const { game, eager = false } = Astro.props;
+---
+
+<article class="card card-hover flex h-full flex-col overflow-hidden">
+  <img src={game.cover} alt={`${game.title} cover art`} width="960" height="540" loading={eager ? 'eager' : 'lazy'} decoding="async" class="aspect-video w-full object-cover" />
+  <div class="flex flex-1 flex-col p-5">
+    <div class="flex flex-wrap gap-2">
+      <span class="chip">{game.genre}</span>
+      <span class="chip">{RELEASE_STATUSES[game.releaseStatus]}</span>
+      {game.isSample && <span class="chip text-accent!">Sample</span>}
+    </div>
+    <h2 class="mt-3 text-xl font-bold">{game.title}</h2>
+    <p class="mt-1.5 flex-1 text-[15px] leading-relaxed text-muted">{game.shortDescription}</p>
+    <div class="mt-4 flex items-center justify-between gap-3">
+      <span class="text-sm text-muted">{game.latestVersion ? `v${game.latestVersion}` : 'Version TBA'}</span>
+      <a href={game.url} class="btn btn-outline">
+        View Details<span class="sr-only"> of {game.title}</span><ArrowRight size={16} aria-hidden="true" />
+      </a>
+    </div>
+  </div>
+</article>

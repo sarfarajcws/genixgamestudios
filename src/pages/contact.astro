@@ -1,0 +1,59 @@
+---
+import { Mail, MessageSquare, Bug, Briefcase, ArrowRight, MapPin } from '@lucide/astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SocialLinks from '../components/SocialLinks.astro';
+import site from '../data/site.json';
+
+const mailto = (subject, body = '') =>
+  `mailto:${site.email}?subject=${encodeURIComponent(subject)}${body ? `&body=${encodeURIComponent(body)}` : ''}`;
+const placeholder = /@example\.(com|org|net)$/i.test(site.email);
+
+const topics = [
+  { icon: MessageSquare, title: 'Game feedback', text: 'Tell us what you enjoyed or what could be better.', href: mailto('Game feedback', 'Game:\n\nMy feedback:\n') },
+  { icon: Bug, title: 'Report a bug', text: 'Include your device and Android version.', href: mailto('Bug report', 'Game and version:\nDevice:\nAndroid version:\n\nWhat happened:\n') },
+  { icon: Briefcase, title: 'Business & press', text: 'Collaboration, coverage and other enquiries.', href: mailto('Business or press enquiry') },
+];
+---
+
+<BaseLayout title="Contact" description="Get in touch with GENIX GAME STUDIOS by email or social media.">
+  <div class="container-x pt-8 lg:pt-12">
+    <p class="eyebrow text-eyebrow">Contact</p>
+    <h1 class="page-title mt-2">Get in touch</h1>
+    <p class="mt-3 max-w-xl text-soft">Questions, feedback or ideas? Send us an email. The buttons below open your own email app.</p>
+
+    <div class="mt-8 grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">
+      <section aria-labelledby="direct" class="card p-6">
+        <h2 id="direct" class="text-xl font-bold">Contact information</h2>
+        <p class="mt-4 flex items-start gap-3">
+          <Mail size={20} class="mt-0.5 shrink-0 text-accent" aria-hidden="true" />
+          <a href={`mailto:${site.email}`} class="font-semibold break-all hover:text-accent hover:underline">{site.email}</a>
+        </p>
+        {site.location && <p class="mt-3 flex gap-3"><MapPin size={20} class="shrink-0 text-accent" aria-hidden="true" />{site.location}</p>}
+        {placeholder && <p class="mt-2 text-sm text-muted">Placeholder address — our public email is coming soon.</p>}
+        <a href={mailto(`Hello ${site.shortName}`)} class="btn btn-primary mt-5 w-full sm:w-auto">
+          <Mail size={18} aria-hidden="true" />Email us
+        </a>
+        <h3 class="mt-8 mb-3 font-bold">Social media</h3>
+        <SocialLinks labels />
+      </section>
+
+      <section aria-labelledby="topics">
+        <h2 id="topics" class="sr-only">Email us about a topic</h2>
+        <ul class="space-y-3">
+          {topics.map(({ icon: Icon, title, text, href }) => (
+            <li>
+              <a href={href} class="card card-hover flex items-center gap-4 p-5">
+                <span class="grid size-12 shrink-0 place-items-center rounded-xl bg-menu-active text-accent"><Icon size={22} aria-hidden="true" /></span>
+                <span class="min-w-0 flex-1">
+                  <span class="block font-bold">{title}</span>
+                  <span class="block text-sm text-muted">{text}</span>
+                </span>
+                <ArrowRight size={18} class="shrink-0 text-muted" aria-hidden="true" />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </div>
+  </div>
+</BaseLayout>

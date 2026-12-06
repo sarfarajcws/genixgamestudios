@@ -1,0 +1,65 @@
+
+{
+  "name": "GENIX GAME STUDIOS",
+  "shortName": "GENIX",
+  "tagline": "Games made with imagination.",
+  "description": "GENIX GAME STUDIOS is an independent game development studio focused on creating original games, building immersive gameplay experiences, and bringing creative ideas to life.",
+  "about": "GENIX GAME STUDIOS is an independent game development initiative founded by a solo developer with a passion for technology, creativity, and interactive entertainment. The studio focuses on designing and developing original games, with an initial focus on Android gaming. From gameplay mechanics and level design to visual presentation and development, every project is an opportunity to experiment, learn, and create something unique. GENIX represents a journey of independent game development driven by imagination, experimentation, and continuous improvement.",
+  "email": "sarfarajalamcws@gmail.com",
+  "location": "India",
+  "logos": {
+    "headerDesktop": {
+      "dark": "/images/brand/logo-header-desktop-dark.png",
+      "light": "/images/brand/logo-header-desktop-light.png",
+      "width": 167,
+      "height": 40
+    },
+    "headerMobile": {
+      "dark": "/images/brand/logo-header-mobile-dark.png",
+      "light": "/images/brand/logo-header-mobile-light.png",
+      "width": 142,
+      "height": 34
+    },
+    "footer": {
+      "dark": "/images/brand/logo-footer-dark.png",
+      "light": "/images/brand/logo-footer-light.png",
+      "width": 224,
+      "height": 57
+    },
+    "mark": "/images/brand/mark.png"
+  },
+  "favicons": {
+    "ico": "/favicon.ico",
+    "png32": "/favicon/favicon-32.png",
+    "png192": "/favicon/icon-192.png",
+    "apple": "/favicon/apple-touch-icon.png"
+  },
+  "images": {
+    "hero": "/images/banners/hero.webp",
+    "explore": "/images/banners/explore.webp",
+    "social": "/images/banners/og-default.png",
+    "fallback": "/images/placeholders/fallback.webp"
+  },
+  "socials": [
+    {
+      "id": "youtube",
+      "label": "YouTube",
+      "url": ""
+    },
+    {
+      "id": "instagram",
+      "label": "Instagram",
+      "url": "https://www.instagram.com/sarfarajwebstudio/"
+    },
+    {
+      "id": "discord",
+      "label": "Discord",
+      "url": ""
+    },
+    {
+      "id": "x",
+      "label": "X",
+      "url": ""
+    }
+  ]
+}

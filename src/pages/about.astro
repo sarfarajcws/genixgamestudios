@@ -1,0 +1,66 @@
+---
+import { Eye, Target, Compass, Lightbulb } from '@lucide/astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SocialLinks from '../components/SocialLinks.astro';
+import ExploreBanner from '../components/ExploreBanner.astro';
+import site from '../data/site.json';
+
+const pillars = [
+  { icon: Eye, title: 'Our vision', text: 'To make small games that feel like big worlds: places players remember and want to return to.' },
+  { icon: Target, title: 'Our mission', text: 'To create original, fun and immersive games, and to make them easy to download and play.' },
+  { icon: Compass, title: 'Independent by choice', text: 'Working independently means every idea can be judged by one question: does it make the game better to play?' },
+  { icon: Lightbulb, title: 'Creative approach', text: 'Start with imagination, prototype early, keep what is fun and polish it with care.' },
+];
+const steps = [
+  ['Imagine', 'Sketch the world, the character and the feeling the game should leave behind.'],
+  ['Prototype', 'Build a rough playable version to find out whether the core idea is fun.'],
+  ['Polish', 'Refine controls, art, sound and pacing until the experience feels right.'],
+  ['Release', 'Publish the Android build, listen to players and keep improving it.'],
+];
+---
+
+<BaseLayout title="About" description="Meet GENIX GAME STUDIOS: our vision, mission, independent development philosophy and creative approach.">
+  <div class="container-x pt-8 lg:pt-12">
+    <div class="grid items-center gap-8 lg:grid-cols-[minmax(0,1fr)_300px]">
+      <div class="max-w-2xl">
+        <p class="eyebrow text-eyebrow">About the studio</p>
+        <h1 class="page-title mt-2">{site.tagline}</h1>
+        <p class="mt-4 text-lg leading-relaxed text-soft">{site.about}</p>
+        <p class="mt-3 leading-relaxed text-muted">It is a personal, independent project: ideas, design and development, taken from first sketch to playable Android game.</p>
+      </div>
+      <div class="card hidden aspect-square place-items-center rounded-3xl lg:grid">
+        <img src={site.logos.mark} alt="" width="247" height="178" class="w-44" />
+      </div>
+    </div>
+
+    <ul class="mt-12 grid gap-4 md:grid-cols-2 lg:gap-5">
+      {pillars.map(({ icon: Icon, title, text }) => (
+        <li class="card p-6">
+          <span class="grid size-12 place-items-center rounded-xl bg-menu-active text-accent"><Icon size={24} aria-hidden="true" /></span>
+          <h2 class="mt-4 text-xl font-bold">{title}</h2>
+          <p class="mt-2 leading-relaxed text-muted">{text}</p>
+        </li>
+      ))}
+    </ul>
+
+    <section aria-labelledby="process" class="mt-12">
+      <h2 id="process" class="section-title">How a game takes shape</h2>
+      <ol class="mt-5 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {steps.map(([title, text], i) => (
+          <li class="border-t-2 border-brand pt-4">
+            <p class="text-sm font-semibold text-accent">Step {i + 1}</p>
+            <h3 class="mt-1 text-lg font-bold">{title}</h3>
+            <p class="mt-1 text-[15px] leading-relaxed text-muted">{text}</p>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section aria-labelledby="follow" class="mt-12">
+      <h2 id="follow" class="section-title mb-4">Follow the studio</h2>
+      <SocialLinks labels />
+    </section>
+
+    <div class="mt-12"><ExploreBanner /></div>
+  </div>
+</BaseLayout>

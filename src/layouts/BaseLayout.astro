@@ -1,0 +1,70 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import site from '../data/site.json';
+
+const { title, description = site.description, image = site.images.social, noindex = false } = Astro.props;
+const fullTitle = title ? `${title} | ${site.name}` : `${site.name} — ${site.tagline}`;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const ogImage = new URL(image, Astro.site).href;
+---
+
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="icon" href={site.favicons.ico} sizes="48x48" />
+    <link rel="icon" type="image/png" sizes="32x32" href={site.favicons.png32} />
+    <link rel="icon" type="image/png" sizes="192x192" href={site.favicons.png192} />
+    <link rel="apple-touch-icon" href={site.favicons.apple} />
+    <meta name="theme-color" content="#0B0D14" />
+
+    <!-- Runs before first paint so the saved theme never flashes. -->
+    <script is:inline define:vars={{ fallback: site.images.fallback }}>
+      (() => {
+        const root = document.documentElement;
+        root.classList.add('js');
+        let saved = null;
+        try { saved = localStorage.getItem('genix-theme'); } catch {}
+        const theme = saved === 'light' || saved === 'dark'
+          ? saved
+          : matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+        root.dataset.theme = theme;
+        document.querySelector('meta[name="theme-color"]').content = theme === 'light' ? '#F6F6F9' : '#0B0D14';
+
+        // Broken or removed image: show the fallback artwork instead.
+        document.addEventListener('error', (event) => {
+          const img = event.target;
+          if (img instanceof HTMLImageElement && !img.dataset.failed) {
+            img.dataset.failed = 'true';
+            img.src = fallback;
+          }
+        }, true);
+      })();
+    </script>
+  </head>
+  <body class="flex min-h-dvh flex-col">
+    <a href="#main" class="sr-only z-50 rounded-lg bg-brand px-4 py-2 text-white focus:not-sr-only focus:fixed focus:top-2 focus:left-2">
+      Skip to content
+    </a>
+    <Header />
+    <main id="main" class="flex-1">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

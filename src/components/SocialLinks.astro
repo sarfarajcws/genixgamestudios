@@ -1,0 +1,35 @@
+---
+// Social links come from src/data/site.json. An empty url shows a "coming soon" item.
+import { Video, Camera, MessagesSquare, AtSign, Globe } from '@lucide/astro';
+import site from '../data/site.json';
+import { safeUrl } from '../utils/games.js';
+
+const icons = { youtube: Video, instagram: Camera, discord: MessagesSquare, x: AtSign };
+const { labels = false } = Astro.props;
+---
+
+<ul class="flex flex-wrap gap-3">
+  {site.socials.map((social) => {
+    const Icon = icons[social.id] || Globe;
+    const url = safeUrl(social.url);
+    const Tag = url ? 'a' : 'span';
+    return (
+      <li>
+        <Tag
+          href={url || undefined}
+          target={url ? '_blank' : undefined}
+          rel={url ? 'noopener noreferrer' : undefined}
+          title={url ? social.label : `${social.label} — coming soon`}
+          class:list={[
+            'inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-lg border border-line text-sm font-medium',
+            labels && 'px-4',
+            url ? 'text-soft transition-colors hover:border-brand hover:text-accent' : 'border-dashed text-muted',
+          ]}
+        >
+          <Icon size={18} aria-hidden="true" />
+          <span class:list={[!labels && 'sr-only']}>{social.label}{!url && ' (coming soon)'}</span>
+        </Tag>
+      </li>
+    );
+  })}
+</ul>

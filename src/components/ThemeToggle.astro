@@ -1,0 +1,19 @@
+---
+import { Sun, Moon } from '@lucide/astro';
+---
+
+<button type="button" data-theme-toggle class="js-only group inline-flex h-11 shrink-0 items-center" aria-label="Dark theme" aria-pressed="true">
+  <span class="flex h-8 items-center rounded-full border border-line bg-surface-2 p-0.5 transition-colors group-hover:border-brand lg:h-9">
+    <span class="toggle-sun grid size-7 place-items-center rounded-full lg:size-8"><Sun size={18} aria-hidden="true" /></span>
+    <span class="toggle-moon grid size-7 place-items-center rounded-full lg:size-8"><Moon size={18} aria-hidden="true" /></span>
+  </span>
+</button>
+
+<style>
+  :global(:root[data-theme='dark']) .toggle-moon { background: var(--bg); }
+  :global(:root[data-theme='light']) .toggle-sun { background: #fff; box-shadow: 0 1px 3px rgb(0 0 0 / 0.18); }
+</style>
+
+<script>
+  import '../scripts/theme.js';
+</script>

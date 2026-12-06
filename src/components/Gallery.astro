@@ -1,0 +1,30 @@
+---
+// Screenshot grid with a keyboard-friendly full-size viewer (native <dialog>).
+import { ChevronLeft, ChevronRight, X } from '@lucide/astro';
+const { images, title } = Astro.props;
+const control = 'grid size-11 place-items-center rounded-full bg-white/12 text-white transition-colors hover:bg-brand';
+---
+
+<ul data-gallery class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+  {images.map((src, i) => (
+    <li>
+      <a href={src} data-shot aria-label={`Open ${title} screenshot ${i + 1}`} class="block overflow-hidden rounded-xl border border-line">
+        <img src={src} alt={`${title} screenshot ${i + 1}`} width="1280" height="720" loading="lazy" decoding="async" class="aspect-video w-full object-cover transition duration-300 hover:scale-[1.04]" />
+      </a>
+    </li>
+  ))}
+</ul>
+
+<dialog data-lightbox aria-label={`${title} screenshot viewer`} class="m-auto w-[min(1100px,94vw)] max-w-none bg-transparent p-0 text-white backdrop:bg-black/90">
+  <div class="mb-3 flex justify-end"><button type="button" data-close class={control} aria-label="Close viewer"><X size={22} aria-hidden="true" /></button></div>
+  <img data-large alt="" class="mx-auto max-h-[70dvh] w-full rounded-xl object-contain" />
+  <div class="mt-3 flex items-center justify-center gap-5">
+    <button type="button" data-step="-1" class={control} aria-label="Previous screenshot"><ChevronLeft size={22} aria-hidden="true" /></button>
+    <p data-position aria-live="polite" class="min-w-14 text-center text-sm"></p>
+    <button type="button" data-step="1" class={control} aria-label="Next screenshot"><ChevronRight size={22} aria-hidden="true" /></button>
+  </div>
+</dialog>
+
+<script>
+  import '../scripts/gallery.js';
+</script>

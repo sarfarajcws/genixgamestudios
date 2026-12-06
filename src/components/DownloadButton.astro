@@ -1,0 +1,25 @@
+---
+// The only place the main APK button is rendered. No URL in games.json = no link.
+import { Download, Clock } from '@lucide/astro';
+const { game, class: className = '' } = Astro.props;
+const { downloadUrl, fileSize, title } = game;
+const Tag = downloadUrl ? 'a' : 'span';
+---
+
+<Tag
+  href={downloadUrl || undefined}
+  rel={downloadUrl ? 'noopener' : undefined}
+  data-download={downloadUrl ? 'ready' : 'unavailable'}
+  class:list={[
+    'inline-flex min-h-11 items-stretch overflow-hidden rounded-lg text-sm font-semibold text-white lg:min-h-[41px]',
+    downloadUrl ? 'bg-brand-dark transition duration-200 hover:-translate-y-0.5 hover:bg-[#6419d4]' : 'cursor-default bg-brand-dark',
+    className,
+  ]}
+>
+  <span class="flex flex-1 items-center justify-center gap-2.5 px-5">
+    {downloadUrl ? <Download size={18} aria-hidden="true" /> : <Clock size={18} aria-hidden="true" />}
+    {downloadUrl ? 'Download APK' : 'APK coming soon'}
+    <span class="sr-only"> for {title}</span>
+  </span>
+  {fileSize && <span class="flex items-center bg-white/12 px-4 text-[13px] font-medium">({fileSize})</span>}
+</Tag>

@@ -22,15 +22,15 @@
     "trailerUrl": "",
     "releaseDate": "2026-12-06",
     "latestVersion": "1.0.0",
-    "fileSize": "29.5 MB",
+    "fileSize": "30 MB",
     "minimumAndroidVersion": "Android 10",
-    "downloadUrl": "https://www.mediafire.com/file/0rwfmxefbbghkc7/Dino+Game+Final.apk/file",
+    "downloadUrl": "https://www.mediafire.com/file/t7akk2idcd4rkg6/Dino+Game+Final.apk/file",
     "versions": [
       {
         "version": "1.0.0",
         "releaseDate": "2026-12-06",
-        "fileSize": "29.5 MB",
-        "downloadUrl": "https://www.mediafire.com/file/0rwfmxefbbghkc7/Dino+Game+Final.apk/file",
+        "fileSize": "30 MB",
+        "downloadUrl": "https://www.mediafire.com/file/t7akk2idcd4rkg6/Dino+Game+Final.apk/file",
         "changelog": [
           "Initial release of Dino Runner.",
           "Introduced the main dinosaur character.",

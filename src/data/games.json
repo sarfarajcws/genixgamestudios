@@ -1,263 +1,43 @@
+
 [
   {
     "id": "game-001",
-    "title": "Skybound Adventures",
-    "slug": "skybound-adventures",
+    "title": "Dino Runner",
+    "slug": "dino-runner",
     "isSample": false,
-    "shortDescription": "A story-driven 2D platformer set in a mysterious floating world.",
-    "description": "A story-driven 2D platformer set in a mysterious floating world. Explore, solve puzzles and uncover its hidden secrets.",
-    "genre": "Platformer",
+    "shortDescription": "Run, jump and dodge obstacles in a colorful pixel-art world.",
+    "description": "Dino Runner is a 2D pixel-art endless runner game. Take control of your dinosaur, navigate through a vibrant forest environment, avoid obstacles and challenge yourself to achieve the highest score.",
+    "genre": "Endless Runner",
     "mode": "Single Player",
     "platform": "Android",
     "status": "published",
     "releaseStatus": "released",
     "featured": true,
-    "cover": "/images/games/skybound-adventures/cover.webp",
+    "cover": "/images/games/dino-runner/cover.webp",
     "screenshots": [
-      "/images/screenshots/skybound-adventures/screenshot-1.webp",
-      "/images/screenshots/skybound-adventures/screenshot-2.webp",
-      "/images/screenshots/skybound-adventures/screenshot-3.webp"
+      "/images/screenshots/dino-runner/screenshot-1.webp",
+      "/images/screenshots/dino-runner/screenshot-2.webp",
+      "/images/screenshots/dino-runner/screenshot-3.webp"
     ],
     "trailerUrl": "",
-    "releaseDate": "2026-11-20",
+    "releaseDate": "2026-12-06",
     "latestVersion": "1.0.0",
-    "fileSize": "86 MB",
+    "fileSize": "29.5 MB",
     "minimumAndroidVersion": "Android 10",
-    "downloadUrl": "example.com",
+    "downloadUrl": "https://www.mediafire.com/file/0rwfmxefbbghkc7/Dino+Game+Final.apk/file",
     "versions": [
       {
         "version": "1.0.0",
-        "releaseDate": "2026-11-20",
-        "fileSize": "86 MB",
-        "downloadUrl": "example.com",
+        "releaseDate": "2026-12-06",
+        "fileSize": "29.5 MB",
+        "downloadUrl": "https://www.mediafire.com/file/0rwfmxefbbghkc7/Dino+Game+Final.apk/file",
         "changelog": [
-          "Initial release (sample entry)."
+          "Initial release of Dino Runner.",
+          "Introduced the main dinosaur character.",
+          "Added pixel-art forest environment.",
+          "Released for Android."
         ]
       }
     ]
-  },
-  {
-    "id": "game-002",
-    "title": "The Last Camp",
-    "slug": "the-last-camp",
-    "isSample": true,
-    "shortDescription": "Keep watch over a quiet forest camp as the sun goes down.",
-    "description": "Keep watch over a quiet forest camp as the sun goes down. Gather supplies, explore the woods and piece together what happened to the others.",
-    "genre": "Adventure",
-    "mode": "Single Player",
-    "platform": "Android",
-    "status": "published",
-    "releaseStatus": "released",
-    "featured": false,
-    "cover": "/images/games/the-last-camp/cover.webp",
-    "screenshots": [
-      "/images/screenshots/the-last-camp/screenshot-1.webp",
-      "/images/screenshots/the-last-camp/screenshot-2.webp",
-      "/images/screenshots/the-last-camp/screenshot-3.webp"
-    ],
-    "trailerUrl": "",
-    "releaseDate": "2026-10-18",
-    "latestVersion": "1.1.0",
-    "fileSize": "64 MB",
-    "minimumAndroidVersion": "Android 10",
-    "downloadUrl": "",
-    "versions": [
-      {
-        "version": "1.1.0",
-        "releaseDate": "2026-10-18",
-        "fileSize": "64 MB",
-        "downloadUrl": "",
-        "changelog": [
-          "Sample changelog entry. Replace with your real release notes."
-        ]
-      },
-      {
-        "version": "1.0.0",
-        "releaseDate": "2026-08-02",
-        "fileSize": "61 MB",
-        "downloadUrl": "",
-        "changelog": [
-          "Initial release (sample entry)."
-        ]
-      }
-    ]
-  },
-  {
-    "id": "game-003",
-    "title": "Shadow Drift",
-    "slug": "shadow-drift",
-    "isSample": true,
-    "shortDescription": "Dash through a moonlit forest where shadows are your ally.",
-    "description": "Dash through a moonlit forest where shadows are your ally. Time your leaps, slip past danger and chase the light.",
-    "genre": "Action",
-    "mode": "Single Player",
-    "platform": "Android",
-    "status": "published",
-    "releaseStatus": "released",
-    "featured": false,
-    "cover": "/images/games/shadow-drift/cover.webp",
-    "screenshots": [
-      "/images/screenshots/shadow-drift/screenshot-1.webp",
-      "/images/screenshots/shadow-drift/screenshot-2.webp",
-      "/images/screenshots/shadow-drift/screenshot-3.webp"
-    ],
-    "trailerUrl": "",
-    "releaseDate": "2026-09-12",
-    "latestVersion": "1.0.0",
-    "fileSize": "72 MB",
-    "minimumAndroidVersion": "Android 10",
-    "downloadUrl": "",
-    "versions": [
-      {
-        "version": "1.0.0",
-        "releaseDate": "2026-09-12",
-        "fileSize": "72 MB",
-        "downloadUrl": "",
-        "changelog": [
-          "Initial release (sample entry)."
-        ]
-      }
-    ]
-  },
-  {
-    "id": "game-004",
-    "title": "Cube Logic",
-    "slug": "cube-logic",
-    "isSample": true,
-    "shortDescription": "Rotate, slide and connect glowing cubes in a neon puzzle space.",
-    "description": "Rotate, slide and connect glowing cubes in a neon puzzle space. Each level adds a new rule to master.",
-    "genre": "Puzzle",
-    "mode": "Single Player",
-    "platform": "Android",
-    "status": "published",
-    "releaseStatus": "released",
-    "featured": false,
-    "cover": "/images/games/cube-logic/cover.webp",
-    "screenshots": [
-      "/images/screenshots/cube-logic/screenshot-1.webp",
-      "/images/screenshots/cube-logic/screenshot-2.webp",
-      "/images/screenshots/cube-logic/screenshot-3.webp"
-    ],
-    "trailerUrl": "",
-    "releaseDate": "2026-08-09",
-    "latestVersion": "1.2.0",
-    "fileSize": "38 MB",
-    "minimumAndroidVersion": "Android 10",
-    "downloadUrl": "",
-    "versions": [
-      {
-        "version": "1.2.0",
-        "releaseDate": "2026-08-09",
-        "fileSize": "38 MB",
-        "downloadUrl": "",
-        "changelog": [
-          "Sample changelog entry. Replace with your real release notes."
-        ]
-      },
-      {
-        "version": "1.0.0",
-        "releaseDate": "2026-05-14",
-        "fileSize": "35 MB",
-        "downloadUrl": "",
-        "changelog": [
-          "Initial release (sample entry)."
-        ]
-      }
-    ]
-  },
-  {
-    "id": "game-005",
-    "title": "Ruins Explorer",
-    "slug": "ruins-explorer",
-    "isSample": true,
-    "shortDescription": "Cross sunlit deserts and uncover the stories inside ancient ruins.",
-    "description": "Cross sunlit deserts and uncover the stories inside ancient ruins. This sample entry shows how an early access title appears.",
-    "genre": "Adventure",
-    "mode": "Single Player",
-    "platform": "Android",
-    "status": "published",
-    "releaseStatus": "early-access",
-    "featured": false,
-    "cover": "/images/games/ruins-explorer/cover.webp",
-    "screenshots": [
-      "/images/screenshots/ruins-explorer/screenshot-1.webp",
-      "/images/screenshots/ruins-explorer/screenshot-2.webp",
-      "/images/screenshots/ruins-explorer/screenshot-3.webp"
-    ],
-    "trailerUrl": "",
-    "releaseDate": "2026-07-05",
-    "latestVersion": "1.0.0",
-    "fileSize": "91 MB",
-    "minimumAndroidVersion": "Android 10",
-    "downloadUrl": "",
-    "versions": [
-      {
-        "version": "1.0.0",
-        "releaseDate": "2026-07-05",
-        "fileSize": "91 MB",
-        "downloadUrl": "",
-        "changelog": [
-          "Initial release (sample entry)."
-        ]
-      }
-    ]
-  },
-  {
-    "id": "game-006",
-    "title": "Draft Example",
-    "slug": "draft-example",
-    "isSample": true,
-    "shortDescription": "A hidden draft entry.",
-    "description": "Drafts never appear on the public site.",
-    "genre": "Puzzle",
-    "mode": "Single Player",
-    "platform": "Android",
-    "status": "draft",
-    "releaseStatus": "released",
-    "featured": false,
-    "cover": "/images/placeholders/fallback.webp",
-    "screenshots": [],
-    "trailerUrl": "",
-    "releaseDate": "2026-12-01",
-    "latestVersion": "0.1.0",
-    "fileSize": "10 MB",
-    "minimumAndroidVersion": "Android 10",
-    "downloadUrl": "",
-    "versions": [
-      {
-        "version": "0.1.0",
-        "releaseDate": "2026-12-01",
-        "fileSize": "10 MB",
-        "downloadUrl": "",
-        "changelog": [
-          "Initial release (sample entry)."
-        ]
-      }
-    ]
-  },
-  {
-  "id": "game-007",
-  "title": "Star Garden",
-  "slug": "star-garden",
-  "shortDescription": "One sentence for cards.",
-  "description": "Full description for the game page.",
-  "genre": "Puzzle",
-  "mode": "Single Player",
-  "platform": "Android",
-  "status": "published",
-  "releaseStatus": "released",
-  "featured": false,
-  "cover": "/images/games/star-garden/cover.webp",
-  "screenshots": ["/images/screenshots/star-garden/screenshot-1.webp"],
-  "trailerUrl": "",
-  "releaseDate": "2027-01-15",
-  "latestVersion": "1.0.0",
-  "fileSize": "50 MB",
-  "minimumAndroidVersion": "Android 10",
-  "downloadUrl": "https://github.com/YOUR-NAME/YOUR-REPO/releases/download/v1.0.0/game.apk",
-  "versions": [
-    { "version": "1.0.0", "releaseDate": "2027-01-15", "fileSize": "50 MB", "downloadUrl": "https://github.com/YOUR-NAME/YOUR-REPO/releases/download/v1.0.0/game.apk", "changelog": ["Initial release."] }
-  ]
-}
-
+  }
 ]
